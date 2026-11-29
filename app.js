@@ -76,7 +76,7 @@
     if (!languages.length) return;
     const chips = $("#chips");
     chips.append("I work with ");
-    const top = languages.slice(0, 3);
+    const top = (cfg.skills || []).length ? languages : languages.slice(0, 3);
     top.forEach((lang, i) => {
       if (i) chips.append(i === top.length - 1 ? " and " : ", ");
       chips.append(el("span", { className: "chip", textContent: lang }));
@@ -132,7 +132,8 @@
       projects.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
       const languages = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
 
-      renderIntro(profile, languages);
+      const skills = (cfg.skills || []).length ? cfg.skills : languages;
+      renderIntro(profile, skills);
       $("#socials").append(link("github ↗", profile.html_url));
       if (safeUrl(profile.blog)) $("#socials").append(link("website ↗", profile.blog));
       (cfg.links || []).forEach((l) => $("#socials").append(link(l.label + " ↗", l.url)));
@@ -142,8 +143,8 @@
       $("#s-since").textContent = new Date(profile.created_at).getFullYear();
 
       $("#project-grid").append(...projects.map(card));
-      $("#stack-list").append(...languages.map((l) => el("li", { textContent: l })));
-      $("#stack").hidden = !languages.length;
+      $("#stack-list").append(...skills.map((s) => el("li", { textContent: s })));
+      $("#stack").hidden = !skills.length;
       $("#activity").append(...projects.slice(0, 5).map((r) =>
         el("li", {}, link(r.name, r.html_url), el("span", { textContent: "pushed " + month(r.pushed_at) }))));
       renderContact(profile);
@@ -155,6 +156,41 @@
         : "Couldn't load projects from GitHub.";
       $("#status").replaceChildren(reason + " ", link("View on GitHub ↗", profileUrl));
     }
+  }
+
+  // The portrait follows the cursor: it tilts, or swaps photos when a gaze set is configured.
+  function followCursor() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const portrait = $(".portrait");
+    const avatar = $("#avatar");
+    const gaze = {};
+    if (cfg.gaze) {
+      ["center", "up", "down", "left", "right", "up-left", "up-right", "down-left", "down-right"].forEach((dir) => {
+        const img = new Image();
+        img.onload = () => (gaze[dir] = img.src);
+        img.src = `${cfg.gaze}/${dir}.jpg`;
+      });
+    }
+    const clamp = (n) => Math.max(-1, Math.min(1, n));
+    function look(x, y) {
+      portrait.style.setProperty("--x", x.toFixed(3));
+      portrait.style.setProperty("--y", y.toFixed(3));
+    }
+    document.addEventListener("pointermove", (e) => {
+      const box = portrait.getBoundingClientRect();
+      const dx = e.clientX - (box.left + box.width / 2);
+      const dy = e.clientY - (box.top + box.height / 2);
+      look(clamp(dx / (innerWidth / 2)), clamp(dy / (innerHeight / 2)));
+      if (!gaze.center) return;
+      const col = Math.abs(dx) < box.width / 2 ? "" : dx < 0 ? "left" : "right";
+      const row = Math.abs(dy) < box.height / 2 ? "" : dy < 0 ? "up" : "down";
+      const next = gaze[[row, col].filter(Boolean).join("-") || "center"] || gaze.center;
+      if (avatar.src !== next) avatar.src = next;
+    });
+    document.documentElement.addEventListener("pointerleave", () => {
+      look(0, 0);
+      if (gaze.center) avatar.src = gaze.center;
+    });
   }
 
   // Theme
@@ -193,5 +229,6 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
   });
 
+  followCursor();
   load();
 })();

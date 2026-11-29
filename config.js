@@ -13,8 +13,17 @@ window.PORTFOLIO = {
   email: "jfengada49137@liceo.edu.ph",
 
   // Your picture at the top. Leave empty to use your GitHub avatar.
-  photo: "images/barkada.jpg",
-  photoAlt: "The whole barkada posing in the classroom",
+  photo: "images/francis.jpg",
+  photoAlt: "Francis",
+
+  // For a head that follows the cursor: put 9 photos in a folder and write its path here,
+  // e.g. "images/gaze". File names: center, up, down, left, right,
+  // up-left, up-right, down-left, down-right (all .jpg, same framing).
+  // Left and right mean the viewer's left and right.
+  gaze: "",
+
+  // Shown after "I work with" and in the stack section. Leave empty to use your repo languages.
+  skills: ["Robotics", "HTML", "Python", "Java", "JavaScript", "Tailwind", "SQL", "App Development"],
 
   // Pictures on project cards: { "repo-name": "images/file.png" }
   images: {
