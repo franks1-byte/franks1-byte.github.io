@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Developer portfolio with featured GitHub projects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0b0d'/><path d='M9 11l5 5-5 5M17 22h7' stroke='%23fff' stroke-width='2.5' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+      else if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "light";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <aside class="side">
+    <a class="brand" href="#top" data-name>Portfolio</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="side-foot">
+      <button type="button" class="row-btn" id="open-search">Search projects <span><kbd>Ctrl</kbd> <kbd>K</kbd></span></button>
+      <button type="button" class="row-btn" id="theme">Switch theme <span aria-hidden="true">◐</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="top" class="wrap">
+      <header class="hero">
+        <div class="portrait"><img id="avatar" alt="" hidden></div>
+        <div>
+          <h1 data-name>Portfolio</h1>
+          <p class="lead" id="intro"></p>
+          <p class="lead" id="chips"></p>
+          <p class="socials" id="socials"></p>
+        </div>
+      </header>
+
+      <dl class="stats">
+        <div><dd id="s-repos">–</dd><dt>public repos</dt></div>
+        <div><dd id="s-langs">–</dd><dt>languages</dt></div>
+        <div><dd id="s-since">–</dd><dt>on github since</dt></div>
+      </dl>
+
+      <p id="status" class="status" role="status">Loading projects…</p>
+
+      <section id="projects">
+        <div class="head"><h2><span>01</span> — featured projects</h2><a id="all-repos" target="_blank" rel="noopener">all repos →</a></div>
+        <div class="grid" id="project-grid"></div>
+      </section>
+
+      <section id="stack">
+        <div class="head"><h2><span>02</span> — stack</h2></div>
+        <ul class="pills" id="stack-list"></ul>
+      </section>
+
+      <section id="github">
+        <div class="head"><h2><span>03</span> — github</h2><a id="profile-link" target="_blank" rel="noopener">profile →</a></div>
+        <ul class="activity" id="activity"></ul>
+      </section>
+
+      <section id="contact">
+        <div class="head"><h2><span>04</span> — say hello</h2></div>
+        <p class="muted">Have a project or an idea? Get in touch.</p>
+        <div class="contact" id="contact-actions"></div>
+      </section>
+
+      <footer>© <span id="year"></span> <span data-name></span></footer>
+    </div>
+  </main>
+
+  <dialog id="search">
+    <input type="search" id="search-input" placeholder="Search projects…" autocomplete="off" aria-label="Search projects">
+    <ul id="search-results"></ul>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
